@@ -116,6 +116,13 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
 .closing-slide h2 { font-size: 64px; }
 .closing-slide p { font-size: 24px; max-width: 600px; margin: 12px auto 0; }
 
+/* === TOOLS SLIDE === */
+.tools-grid { display: flex; gap: 28px; margin-top: 20px; flex: 1; min-height: 0; }
+.tools-col { flex: 1; display: flex; flex-direction: column; gap: 14px; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 16px; padding: 30px; }
+.tools-col h3 { font-family: var(--font-display); font-size: 24px; margin-bottom: 4px; }
+.tools-col .cmd { font-family: 'DM Mono', 'SF Mono', 'Fira Code', monospace; font-size: 13px; background: var(--accent-light); padding: 10px 14px; border-radius: 8px; color: var(--accent); border: 1px solid rgba(37,99,235,0.15); line-height: 1.5; word-break: break-all; }
+.tools-col .desc { font-family: var(--font-body); font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+
 /* ===========================================
    ANIMATIONS (reveal)
    =========================================== */
@@ -174,7 +181,7 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
       <h1 class="reveal">skill: wireframe</h1>
       <p class="reveal subtitle">Rapid UI Wireframing for Developers<br />Zero-dependency HTML mockups from natural language prompts</p>
       <p class="reveal meta">Internal presentation &middot; cerv monorepo</p>
-      <span class="page-num">1 / 6</span>
+      <span class="page-num">1 / 7</span>
     </section>
 
     <!-- ===========================================
@@ -205,7 +212,7 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
           </div>
         </div>
       </div>
-      <span class="page-num">2 / 6</span>
+      <span class="page-num">2 / 7</span>
     </section>
 
     <!-- ===========================================
@@ -223,7 +230,7 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
           <div class="iframe-wrap-controls"><button class="zoom-btn" title="Toggle zoom">🔍</button></div>
         </div>
       </div>
-      <span class="page-num">3 / 6</span>
+      <span class="page-num">3 / 7</span>
     </section>
 
     <!-- ===========================================
@@ -241,7 +248,7 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
           <div class="iframe-wrap-controls"><button class="zoom-btn" title="Toggle zoom">🔍</button></div>
         </div>
       </div>
-      <span class="page-num">4 / 6</span>
+      <span class="page-num">4 / 7</span>
     </section>
 
     <!-- ===========================================
@@ -268,11 +275,41 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
           </div>
         </div>
       </div>
-      <span class="page-num">5 / 6</span>
+      <span class="page-num">5 / 7</span>
     </section>
 
     <!-- ===========================================
-         SLIDE 6 — Closing
+         SLIDE 6 — Tools used
+         =========================================== -->
+    <section class="slide">
+      <div style="display:flex;flex-direction:column;height:100%;padding:60px 72px;">
+        <div class="reveal" style="margin-bottom:6px;">
+          <span class="small-meta" style="color:var(--accent);font-weight:600;">STACK</span>
+          <h2 style="font-size:40px;">Tools <span class="accent">used</span></h2>
+        </div>
+        <div class="reveal tools-grid">
+          <div class="tools-col">
+            <h3>⌘ opencode</h3>
+            <div class="cmd">opencode set-model deepseek-v4-flash-free</div>
+            <div class="desc">Free model, fast iteration. Powers all agent interactions.</div>
+          </div>
+          <div class="tools-col">
+            <h3>◇ skill: wireframe</h3>
+            <div class="cmd">skill(wireframe): Back office branches screen…</div>
+            <div class="desc">Zero-dependency HTML wireframes from natural language prompts. Grayscale, component library, dark mode.</div>
+          </div>
+          <div class="tools-col">
+            <h3>▤ frontend-slides</h3>
+            <div class="cmd">git clone https://github.com/zarazhangrui/frontend-slides.git</div>
+            <div class="desc">Fixed 16:9 stage, CSS-only animations, inline editing, zoom controls. Makes every presentation feel custom-crafted.</div>
+          </div>
+        </div>
+      </div>
+      <span class="page-num">6 / 7</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 7 — Closing
          =========================================== -->
     <section class="slide closing-slide">
       <div class="reveal big-icon">⌗</div>
@@ -283,7 +320,7 @@ p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font
         <span style="display:inline-block;padding:8px 18px;border-radius:8px;background:var(--accent-light);color:var(--accent);font-family:var(--font-body);font-size:15px;font-weight:600;">Zero dependencies</span>
         <span style="display:inline-block;padding:8px 18px;border-radius:8px;background:var(--accent-light);color:var(--accent);font-family:var(--font-body);font-size:15px;font-weight:600;">Ready to iterate</span>
       </div>
-      <span class="page-num">6 / 6</span>
+      <span class="page-num">7 / 7</span>
     </section>
 
   </main>
