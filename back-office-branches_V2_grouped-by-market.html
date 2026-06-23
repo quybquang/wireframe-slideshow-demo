@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<!-- Wireframe update: V2 — grouped-by-market — 2026-06-23 — Source: back-office-branches.html -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Branches — Back Office</title>
+<style>
+  :root {
+    --wf-font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --wf-page: #eef0f4;
+    --wf-bg:   #ffffff;
+    --wf-ink:  #2b2f36;
+    --wf-muted:#8b919c;
+    --wf-line: #c5cad3;
+    --wf-line-strong: #9aa1ad;
+    --wf-fill: #e9ebef;
+    --wf-fill-2:#f3f4f7;
+    --wf-ink-solid:#3a3f47;
+    --wf-note: #fde9b8;
+    --wf-note-line:#e3b94e;
+    --wf-radius: 8px;
+    --wf-shadow: 0 8px 30px rgba(20,28,48,.12);
+  }
+  body:has(#wf-theme:checked) {
+    --wf-page:#0e1119; --wf-bg:#161a24; --wf-ink:#e7eaf1; --wf-muted:#878e9c;
+    --wf-line:#333b4a; --wf-line-strong:#4a5365; --wf-fill:#222936; --wf-fill-2:#1b212c;
+    --wf-ink-solid:#cfd5e0; --wf-note:#3a3216; --wf-note-line:#a9842f;
+    --wf-shadow:0 10px 34px rgba(0,0,0,.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--wf-font);
+    background: var(--wf-page); color: var(--wf-ink);
+    padding: 44px 22px 80px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased; transition: background .25s;
+  }
+  .wf-wrap { max-width: 1180px; margin: 0 auto; }
+  .wf-head { text-align: center; margin-bottom: 40px; }
+  .wf-head h1 { font-size: 26px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.02em; }
+  .wf-head p { color: var(--wf-muted); margin: 0; font-size: 14px; }
+  #wf-theme { position:absolute; opacity:0; pointer-events:none; }
+  .wf-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 50;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 999px; cursor: pointer; user-select: none;
+    background: var(--wf-bg); border: 1px solid var(--wf-line); color: var(--wf-ink);
+    font-size: 12.5px; font-weight: 600;
+  }
+  .wf-stage { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; }
+  .wf-screen { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .wf-caption { font-size: 13px; font-weight: 700; color: var(--wf-muted); }
+  .wf-frame { background: var(--wf-bg); border: 1px solid var(--wf-line); border-radius: 14px; box-shadow: var(--wf-shadow); overflow: hidden; }
+  .wf-frame.browser { width: 880px; max-width: 100%; }
+  .wf-viewport { padding: 0; }
+  .wf-chrome { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--wf-fill-2); border-bottom: 1px solid var(--wf-line); }
+  .wf-chrome .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--wf-line); }
+  .wf-chrome .url { flex: 1; height: 22px; margin-left: 8px; border-radius: 6px; background: var(--wf-bg); border: 1px solid var(--wf-line); }
+
+  .wf-topbar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--wf-line); }
+  .wf-topbar .spacer { flex: 1; }
+  .wf-shell { display: flex; min-height: 360px; }
+  .wf-sidebar { width: 210px; flex: none; padding: 16px 12px; border-right: 1px solid var(--wf-line); background: var(--wf-fill-2); display: flex; flex-direction: column; gap: 2px; }
+  .wf-main { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  .wf-h1 { font-size: 20px; font-weight: 800; margin: 0; }
+  .wf-h2 { font-size: 15px; font-weight: 700; margin: 0; color: var(--wf-ink); }
+  .wf-label { font-size: 12px; font-weight: 600; color: var(--wf-muted); letter-spacing: .02em; }
+  .wf-line { display: block; height: 10px; border-radius: 4px; background: var(--wf-fill); width: 100%; }
+
+  .wf-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 16px; border-radius: var(--wf-radius); border: 1px solid var(--wf-line-strong);
+    background: var(--wf-bg); color: var(--wf-ink); font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .wf-btn.primary { background: var(--wf-ink-solid); border-color: var(--wf-ink-solid); color: var(--wf-bg); }
+  .wf-btn.sm { padding: 6px 10px; font-size: 12px; }
+
+  .wf-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--wf-line); border-radius: 999px; padding: 8px 14px; color: var(--wf-muted); font-size: 13px; min-width: 200px; }
+  .wf-search::before { content: "⌕"; font-size: 16px; }
+  .wf-select { display: flex; align-items: center; gap: 8px; border: 1px solid var(--wf-line); border-radius: var(--wf-radius); padding: 9px 12px; color: var(--wf-muted); font-size: 13px; min-width: 140px; justify-content: space-between; }
+  .wf-select::after { content: "▾"; color: var(--wf-line-strong); }
+
+  .wf-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .wf-table th, .wf-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--wf-line); vertical-align: middle; }
+  .wf-table th { color: var(--wf-muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; background: var(--wf-fill-2); }
+  .wf-table td .wf-line { margin: 0; }
+
+  .wf-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--wf-line-strong); font-size: 11px; font-weight: 700; color: var(--wf-muted); white-space: nowrap; }
+  .wf-badge.active { background: #dff0d8; border-color: #b8d4a8; color: #3a6e2b; }
+  .wf-badge.inactive { background: var(--wf-fill); border-color: var(--wf-line); color: var(--wf-muted); }
+  body:has(#wf-theme:checked) .wf-badge.active { background: #1d3317; border-color: #3a6e2b; color: #8cc47a; }
+  body:has(#wf-theme:checked) .wf-badge.inactive { background: var(--wf-fill); border-color: var(--wf-line); color: var(--wf-muted); }
+
+  .wf-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--wf-fill); border: 1px solid var(--wf-line); flex: none; }
+  .wf-icon { width: 22px; height: 22px; border-radius: 5px; background: var(--wf-fill); border: 1px solid var(--wf-line); flex: none; display: inline-block; vertical-align: middle; }
+  .wf-icon.sm { width: 16px; height: 16px; border-radius: 3px; }
+
+  .wf-pagination { display: flex; gap: 6px; align-items: center; justify-content: space-between; padding-top: 12px; }
+  .wf-pagination .pages { display: flex; gap: 6px; align-items: center; }
+  .wf-pagination span.page { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--wf-line); border-radius: 6px; font-size: 12px; color: var(--wf-muted); }
+  .wf-pagination span.page.active { background: var(--wf-ink-solid); color: var(--wf-bg); border-color: var(--wf-ink-solid); }
+  .wf-pagination .info { font-size: 12px; color: var(--wf-muted); }
+
+  .wf-note { display: flex; gap: 10px; align-items: flex-start; background: var(--wf-note); border: 1px solid var(--wf-note-line); border-radius: var(--wf-radius); padding: 10px 12px; font-size: 12.5px; color: #5a4710; }
+  body:has(#wf-theme:checked) .wf-note { color: #e9d49a; }
+  .wf-note .n { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--wf-note-line); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+  .wf-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .wf-grow { flex: 1; min-width: 0; }
+
+  .wf-nav-label { font-size: 10px; font-weight: 700; color: var(--wf-muted); text-transform: uppercase; letter-spacing: .08em; padding: 10px 10px 4px; }
+  .wf-nav-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--wf-ink); }
+  .wf-nav-item.active { background: var(--wf-bg); border: 1px solid var(--wf-line); font-weight: 700; }
+
+  /* --- Grouped sections --- */
+  .wf-section { border: 1px solid var(--wf-line); border-radius: var(--wf-radius); overflow: hidden; }
+  .wf-section-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: var(--wf-fill-2);
+    border-bottom: 1px solid var(--wf-line); cursor: default;
+  }
+  .wf-section-header .chevron { width: 12px; height: 12px; border: 2px solid var(--wf-line-strong); border-top: none; border-right: none; transform: rotate(-45deg); flex: none; }
+  .wf-section-header .count { font-size: 12px; color: var(--wf-muted); font-weight: 600; margin-left: auto; }
+  .wf-section .wf-table { border: none; }
+  .wf-section .wf-table thead th { border-bottom: none; }
+  .wf-section + .wf-section { margin-top: 12px; }
+
+  /* --- HQ card --- */
+  .wf-hq-card {
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid var(--wf-line-strong); border-radius: var(--wf-radius);
+    padding: 14px 16px; background: var(--wf-fill-2);
+  }
+  .wf-hq-card .flag { font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+  .wf-hq-card .flag::before { content: "★"; margin-right: 6px; }
+  .wf-hq-card .info { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .wf-hq-card .info .name { font-weight: 700; font-size: 14px; }
+  .wf-hq-card .info .addr { font-size: 12px; color: var(--wf-muted); }
+  .wf-hq-card .actions { display: flex; gap: 6px; }
+
+  /* --- View toggle --- */
+  .wf-view-toggle { display: flex; border: 1px solid var(--wf-line); border-radius: var(--wf-radius); overflow: hidden; }
+  .wf-view-toggle span { padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--wf-muted); cursor: default; }
+  .wf-view-toggle span.active { background: var(--wf-ink-solid); color: var(--wf-bg); border-color: var(--wf-ink-solid); }
+  .wf-view-toggle span + span { border-left: 1px solid var(--wf-line); }
+
+  @media (max-width: 720px) {
+    .wf-shell { flex-direction: column; }
+    .wf-sidebar { width: auto; border-right: none; border-bottom: 1px solid var(--wf-line); flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<label class="wf-toggle" for="wf-theme">🌓 Dark</label>
+<input type="checkbox" id="wf-theme" />
+
+<div class="wf-wrap">
+  <main>
+    <div class="wf-frame browser">
+      <div class="wf-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"></span></div>
+      <div class="wf-viewport">
+
+        <!-- Top Navbar -->
+        <div class="wf-topbar">
+          <div class="wf-icon"></div>
+          <span class="wf-h2">Cerv Property Solutions</span>
+          <span class="spacer"></span>
+          <div class="wf-search">Search branches...</div>
+          <div class="wf-avatar"></div>
+        </div>
+
+        <!-- Sidebar + Main -->
+        <div class="wf-shell">
+          <aside class="wf-sidebar">
+            <div class="wf-nav-label">Organization</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Profile</div>
+            <div class="wf-nav-item active"><div class="wf-icon sm"></div> Branches</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Departments</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Employees</div>
+            <div class="wf-nav-label">Service Lines</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Service Lines</div>
+            <div class="wf-nav-label">CRM</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> CRM</div>
+            <div class="wf-nav-label">Scheduling</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Scheduling</div>
+            <div class="wf-nav-label">Billing</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Billing</div>
+            <div class="wf-nav-label">Reporting</div>
+            <div class="wf-nav-item"><div class="wf-icon sm"></div> Reporting</div>
+          </aside>
+
+          <div class="wf-main">
+
+            <!-- Page title + view toggle + Add button -->
+            <div class="wf-row">
+              <span class="wf-h1">Branches</span>
+              <div class="wf-view-toggle">
+                <span class="active">List view</span>
+                <span>Map view</span>
+              </div>
+              <span class="spacer"></span>
+              <a class="wf-btn primary">+ Add Branch</a>
+            </div>
+
+            <!-- Filter row -->
+            <div class="wf-row">
+              <div class="wf-select">All Markets</div>
+              <div class="wf-select">All Statuses</div>
+              <div class="wf-search">Search by name or address...</div>
+            </div>
+
+            <!-- HQ pinned card -->
+            <div class="wf-hq-card">
+              <div class="flag">Headquarters</div>
+              <div class="info">
+                <span class="name">Austin</span>
+                <span class="addr">901 Congress Ave, Austin, TX 78701</span>
+              </div>
+              <span class="wf-badge active">Active</span>
+              <div class="actions">
+                <div class="wf-icon sm"></div>
+                <div class="wf-icon sm"></div>
+              </div>
+            </div>
+
+            <!-- Texas section -->
+            <div class="wf-section">
+              <div class="wf-section-header">
+                <div class="chevron"></div>
+                <span class="wf-h2">Texas</span>
+                <span class="count">3 branches</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>Branch Name</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Dallas</td><td>100 N Akard St, Dallas, TX 75201</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>Houston</td><td>1200 Smith St, Houston, TX 77002</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>San Antonio</td><td>300 E Travis St, San Antonio, TX 78205</td><td><span class="wf-badge inactive">Inactive</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tennessee section -->
+            <div class="wf-section">
+              <div class="wf-section-header">
+                <div class="chevron"></div>
+                <span class="wf-h2">Tennessee</span>
+                <span class="count">2 branches</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>Branch Name</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Nashville</td><td>501 Commerce St, Nashville, TN 37203</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>Memphis</td><td>100 N Main St, Memphis, TN 38103</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Florida section -->
+            <div class="wf-section">
+              <div class="wf-section-header">
+                <div class="chevron"></div>
+                <span class="wf-h2">Florida</span>
+                <span class="count">3 branches</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>Branch Name</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Miami</td><td>100 SE 2nd St, Miami, FL 33131</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>Orlando</td><td>200 S Orange Ave, Orlando, FL 32801</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>Tampa</td><td>400 N Tampa St, Tampa, FL 33602</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Carolinas section -->
+            <div class="wf-section">
+              <div class="wf-section-header">
+                <div class="chevron"></div>
+                <span class="wf-h2">Carolinas</span>
+                <span class="count">2 branches</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>Branch Name</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Charlotte</td><td>100 N Tryon St, Charlotte, NC 28202</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                  <tr><td>Raleigh</td><td>222 W Hargett St, Raleigh, NC 27601</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Louisiana section -->
+            <div class="wf-section">
+              <div class="wf-section-header">
+                <div class="chevron"></div>
+                <span class="wf-h2">Louisiana</span>
+                <span class="count">1 branch</span>
+              </div>
+              <table class="wf-table">
+                <thead>
+                  <tr>
+                    <th>Branch Name</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>New Orleans</td><td>909 Poydras St, New Orleans, LA 70112</td><td><span class="wf-badge active">Active</span></td><td><div class="wf-row" style="gap:6px"><div class="wf-icon sm"></div><div class="wf-icon sm"></div></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="wf-pagination">
+              <span class="info">Showing 1–11 of 11 branches</span>
+              <div class="pages">
+                <span class="page">‹</span>
+                <span class="page active">1</span>
+                <span class="page">›</span>
+              </div>
+            </div>
+
+            <!-- Annotation -->
+            <div class="wf-note">
+              <span class="n">1</span>
+              <span><strong>HQ pinned at top</strong> — The Austin branch is flagged as Headquarters and shown as a highlighted card above market-grouped sections. Each section header shows the branch count. "Map view" toggle available in the header row.</span>
+            </div>
+
+          </div><!-- /main -->
+        </div><!-- /shell -->
+      </div><!-- /viewport -->
+    </div><!-- /frame -->
+  </main>
+</div>
+</body>
+</html>

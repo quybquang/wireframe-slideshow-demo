@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>skill: wireframe — Rapid UI Wireframing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Blue Professional — Playfair + DM Sans
+   =========================================== */
+:root {
+  --bg-page: #f8f6f1;
+  --slide-bg: #f8f6f1;
+  --stage-bg: #d8d4cb;
+  --text-primary: #1e1b16;
+  --text-secondary: #6b6560;
+  --accent: #2563eb;
+  --accent-light: #dbe8ff;
+  --accent-dark: #1d4ed8;
+  --border-light: #e5e0d8;
+  --card-bg: #ffffff;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --title-size: 82px;
+  --subtitle-size: 30px;
+  --body-size: 24px;
+  --small-size: 18px;
+  --slide-padding: 80px;
+  --content-gap: 32px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 0.6s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE: viewport-base.css
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #d8d4cb); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #d8d4cb); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #f8f6f1); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #f8f6f1); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   SLIDE THEME
+   =========================================== */
+.slide { padding: var(--slide-padding); display: flex; flex-direction: column; justify-content: center; }
+.slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1400px; margin: 0 auto; width: 100%; gap: var(--content-gap); }
+
+/* Title slide */
+.title-slide { justify-content: center; align-items: center; text-align: center; padding: var(--slide-padding); }
+.title-slide .rule { width: 80px; height: 4px; background: var(--accent); margin: 0 auto 40px; border-radius: 2px; }
+.title-slide h1 { font-family: var(--font-display); font-size: var(--title-size); font-weight: 900; color: var(--text-primary); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+.title-slide .subtitle { font-family: var(--font-body); font-size: var(--subtitle-size); font-weight: 400; color: var(--text-secondary); max-width: 800px; margin: 0 auto; line-height: 1.5; }
+.title-slide .meta { font-family: var(--font-body); font-size: 16px; color: var(--text-secondary); margin-top: 48px; letter-spacing: 0.04em; }
+
+/* Headings */
+h2 { font-family: var(--font-display); font-size: 52px; font-weight: 700; color: var(--text-primary); line-height: 1.15; letter-spacing: -0.01em; }
+h2 .accent { color: var(--accent); }
+h3 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+p, .body-text { font-family: var(--font-body); font-size: var(--body-size); font-weight: 400; color: var(--text-secondary); line-height: 1.6; }
+.body-text.small { font-size: var(--small-size); }
+.small-meta { font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); letter-spacing: 0.03em; }
+
+/* Feature grid */
+.feature-grid { display: flex; gap: 28px; margin-top: 16px; }
+.feature-card { flex: 1; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 16px; padding: 36px 30px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+.feature-card .icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--accent); font-weight: 700; }
+.feature-card h3 { font-size: 26px; }
+.feature-card p { font-size: 18px; color: var(--text-secondary); line-height: 1.55; }
+
+/* Iframe slides */
+.prompt-slide-content { flex: 1; display: flex; flex-direction: column; gap: 12px; height: 100%; padding-top: 10px; }
+.prompt-badge { display: inline-flex; align-items: flex-start; gap: 6px; font-family: var(--font-body); font-size: 11px; color: var(--accent); background: var(--accent-light); border: 1px solid rgba(37,99,235,0.2); padding: 5px 10px; border-radius: 6px; letter-spacing: 0.01em; line-height: 1.45; max-width: 100%; }
+.prompt-badge::before { content: "$"; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+.iframe-wrap { flex: 1; border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; background: #fff; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.04); min-height: 0; }
+.iframe-wrap { overflow: hidden; cursor: default; }
+.iframe-wrap iframe { width: 100%; height: 100%; border: none; display: block; transition: transform 0.3s ease; }
+.iframe-wrap.zoomed { overflow: auto; cursor: grab; }
+.iframe-wrap.zoomed iframe { transform: scale(1.4); transform-origin: 0 0; width: 71.428%; height: 71.428%; pointer-events: auto; }
+.iframe-wrap-controls { position: absolute; bottom: 8px; right: 8px; z-index: 10; display: flex; gap: 4px; opacity: 0; transition: opacity 0.2s ease; }
+.iframe-wrap:hover .iframe-wrap-controls { opacity: 1; }
+.iframe-wrap-controls button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border-light); background: var(--card-bg); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+/* Comparison slide */
+.comp-grid { display: flex; gap: 28px; flex: 1; min-height: 0; padding-top: 8px; }
+.comp-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.comp-col .label { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--text-primary); text-align: center; padding: 6px 0; }
+.comp-col .label .step { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; width: 26px; height: 26px; line-height: 26px; font-size: 13px; font-weight: 700; text-align: center; margin-right: 8px; }
+.comp-frame { flex: 1; border: 1px solid var(--border-light); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.04); position: relative; }
+.comp-frame iframe { width: 100%; height: 100%; border: none; display: block; pointer-events: auto; }
+
+/* Closing slide */
+.closing-slide { justify-content: center; align-items: center; text-align: center; }
+.closing-slide .big-icon { font-size: 64px; margin-bottom: 24px; }
+.closing-slide h2 { font-size: 64px; }
+.closing-slide p { font-size: 24px; max-width: 600px; margin: 12px auto 0; }
+
+/* ===========================================
+   ANIMATIONS (reveal)
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1) { transition-delay: 0.08s; }
+.reveal:nth-child(2) { transition-delay: 0.16s; }
+.reveal:nth-child(3) { transition-delay: 0.24s; }
+.reveal:nth-child(4) { transition-delay: 0.32s; }
+.reveal:nth-child(5) { transition-delay: 0.40s; }
+
+.reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo); }
+.slide.visible .reveal-left { opacity: 1; transform: translateX(0); }
+
+/* ===========================================
+   DECORATIVE BACKGROUND
+   =========================================== */
+.slide::before {
+  content: ''; position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.slide::after {
+  content: ''; position: absolute; bottom: -150px; left: -150px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===========================================
+   PAGE NUMBER
+   =========================================== */
+.page-num { position: absolute; bottom: 32px; right: 48px; font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); letter-spacing: 0.05em; }
+
+/* ===========================================
+   INLINE EDITING
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 12px; left: 12px; z-index: 10001; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 8px; padding: 8px 12px; font-family: var(--font-body); font-size: 13px; color: var(--text-primary); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 6px; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle:hover { transform: scale(1.04); }
+.edit-mode-indicator { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); z-index: 10002; background: var(--accent); color: #fff; padding: 6px 18px; border-radius: 999px; font-family: var(--font-body); font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.edit-mode-indicator.active { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ===========================================
+         SLIDE 1 — Title
+         =========================================== -->
+    <section class="slide title-slide active">
+      <div class="reveal"><div class="rule"></div></div>
+      <h1 class="reveal">skill: wireframe</h1>
+      <p class="reveal subtitle">Rapid UI Wireframing for Developers<br />Zero-dependency HTML mockups from natural language prompts</p>
+      <p class="reveal meta">Internal presentation &middot; cerv monorepo</p>
+      <span class="page-num">1 / 6</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 2 — What is it + feature grid
+         =========================================== -->
+    <section class="slide">
+      <div class="slide-content" style="justify-content:flex-start;padding-top:60px;">
+        <div class="reveal" style="margin-bottom:8px;">
+          <span class="small-meta" style="color:var(--accent);font-weight:600;">OVERVIEW</span>
+          <h2>What is <span class="accent">wireframe</span>?</h2>
+        </div>
+        <p class="reveal body-text" style="max-width:900px;">A Claude skill that turns natural language screen descriptions into standalone low-fidelity HTML wireframes — grayscale, box-based, ready for PRDs and dev handoff.</p>
+        <div class="feature-grid reveal" style="margin-top:12px;">
+          <div class="feature-card">
+            <div class="icon">⌗</div>
+            <h3>Layout</h3>
+            <p>Topbar, sidebar, main, footer, grids, cards, lists, tables — all composed from a component library via CSS classes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">⌨</div>
+            <h3>Input</h3>
+            <p>Buttons, inputs, selects, toggles, search bars, badges, chips, pagination, tabs — every control needed for admin UIs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon">⬡</div>
+            <h3>Chrome</h3>
+            <p>Browser/phone device frames, dark mode toggle, annotations, responsive collapse — present wireframes in context.</p>
+          </div>
+        </div>
+      </div>
+      <span class="page-num">2 / 6</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 3 — Prompt 1 showcase (V1 iframe)
+         =========================================== -->
+    <section class="slide">
+      <div style="display:flex;flex-direction:column;height:100%;padding:40px 72px 40px;">
+        <div class="reveal" style="margin-bottom:6px;">
+          <span class="small-meta" style="color:var(--accent);font-weight:600;">PROMPT → WIREFRAME</span>
+          <h2 style="font-size:40px;">Back Office <span class="accent">Branches</span> screen</h2>
+        </div>
+        <div class="prompt-badge reveal" style="margin-bottom:8px;">skill(wireframe): Back Office web app screen for managing an organization's Branches/Markets. Left sidebar with nav groups: Organization (Profile, Branches, Departments, Employees), Service Lines, CRM, Scheduling, Billing, Reporting — "Branches" active. Top navbar with org name "Cerv Property Solutions", search box, and a user avatar. Main area: page title "Branches" with a primary "+ Add Branch" button on the right, a filter row (Market dropdown, Status dropdown, search), and a data table with columns: Branch Name, Market, Address, Status (active/inactive badge), Headquarters flag (Yes/No), Actions (edit/delete icons). Show ~8 rows including "Austin" flagged as HQ. Pagination footer. Annotate the HQ flag cell.</div>
+        <div class="iframe-wrap reveal" style="flex:1;min-height:0;">
+          <iframe src="back-office-branches.html" title="Branches V1 wireframe"></iframe>
+          <div class="iframe-wrap-controls"><button class="zoom-btn" title="Toggle zoom">🔍</button></div>
+        </div>
+      </div>
+      <span class="page-num">3 / 6</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 4 — Prompt 2 showcase (V2 iframe)
+         =========================================== -->
+    <section class="slide">
+      <div style="display:flex;flex-direction:column;height:100%;padding:40px 72px 40px;">
+        <div class="reveal" style="margin-bottom:6px;">
+          <span class="small-meta" style="color:var(--accent);font-weight:600;">PROMPT → WIREFRAME</span>
+          <h2 style="font-size:40px;">Grouped by <span class="accent">Market</span></h2>
+        </div>
+        <div class="prompt-badge reveal" style="margin-bottom:8px;">skill(wireframe): update wireframe /Users/admin/Developer/company/thepulseapi/source-code/cerv/local-workspace/test/wireframe_test/back-office-branches.html Regroup the table by Market into collapsible state sections (Texas, Tennessee, Florida, Carolinas, Louisiana), each header showing a branch count. Pin the HQ branch as a highlighted card above the table. Add a "Map view / List view" toggle in the header. Keep filters and the "+ Add Branch" button.</div>
+        <div class="iframe-wrap reveal" style="flex:1;min-height:0;">
+          <iframe src="back-office-branches_V2_grouped-by-market.html" title="Branches V2 wireframe"></iframe>
+          <div class="iframe-wrap-controls"><button class="zoom-btn" title="Toggle zoom">🔍</button></div>
+        </div>
+      </div>
+      <span class="page-num">4 / 6</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 5 — Side-by-side comparison
+         =========================================== -->
+    <section class="slide">
+      <div style="display:flex;flex-direction:column;height:100%;padding:40px 72px 40px;">
+        <div class="reveal" style="margin-bottom:6px;">
+          <span class="small-meta" style="color:var(--accent);font-weight:600;">ITERATION</span>
+          <h2 style="font-size:40px;">What <span class="accent">changed</span></h2>
+        </div>
+        <div class="comp-grid reveal">
+          <div class="comp-col">
+            <div class="label"><span class="step">1</span>Original — flat table</div>
+            <div class="comp-frame">
+              <iframe src="back-office-branches.html" title="V1 comparison"></iframe>
+            </div>
+          </div>
+          <div class="comp-col">
+            <div class="label"><span class="step">2</span>Grouped by market + HQ pin</div>
+            <div class="comp-frame">
+              <iframe src="back-office-branches_V2_grouped-by-market.html" title="V2 comparison"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="page-num">5 / 6</span>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 6 — Closing
+         =========================================== -->
+    <section class="slide closing-slide">
+      <div class="reveal big-icon">⌗</div>
+      <h2 class="reveal">One prompt,<br />a whole screen.</h2>
+      <p class="reveal" style="font-size:24px;max-width:600px;margin:12px auto 0;">Describe it. Wireframe it. Hand it off.</p>
+      <div class="reveal" style="margin-top:40px;display:flex;gap:12px;justify-content:center;">
+        <span style="display:inline-block;padding:8px 18px;border-radius:8px;background:var(--accent-light);color:var(--accent);font-family:var(--font-body);font-size:15px;font-weight:600;">Figma-free</span>
+        <span style="display:inline-block;padding:8px 18px;border-radius:8px;background:var(--accent-light);color:var(--accent);font-family:var(--font-body);font-size:15px;font-weight:600;">Zero dependencies</span>
+        <span style="display:inline-block;padding:8px 18px;border-radius:8px;background:var(--accent-light);color:var(--accent);font-family:var(--font-body);font-size:15px;font-weight:600;">Ready to iterate</span>
+      </div>
+      <span class="page-num">6 / 6</span>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===========================================
+     INLINE EDITING
+     =========================================== -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">✏️ Edit text</button>
+<div class="edit-mode-indicator" id="editIndicator">✏️ Edit mode — click any text to change it &middot; Ctrl+S to save</div>
+
+<!-- ===========================================
+     SLIDE PRESENTATION CONTROLLER
+     =========================================== -->
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.current = 0;
+    this.stage = document.getElementById('deckStage');
+    this.touchStartX = 0;
+    this.touchStartY = 0;
+    this.setupScale();
+    this.setupKeyboard();
+    this.setupTouch();
+    this.setupWheel();
+    this.show(0);
+  }
+
+  setupScale() {
+    const fit = () => {
+      const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      const x = (window.innerWidth - 1920 * f) / 2;
+      const y = (window.innerHeight - 1080 * f) / 2;
+      this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+  }
+
+  setupKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      const editActive = document.querySelector('.edit-toggle.active');
+      const editing = document.querySelector('[contenteditable="true"]:focus');
+      if (editing) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); this.next();
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault(); this.prev();
+      }
+      if (e.key === 'Home') { e.preventDefault(); this.show(0); }
+      if (e.key === 'End') { e.preventDefault(); this.show(this.slides.length - 1); }
+    });
+  }
+
+  setupTouch() {
+    document.addEventListener('touchstart', (e) => {
+      this.touchStartX = e.changedTouches[0].screenX;
+      this.touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - this.touchStartX;
+      const dy = e.changedTouches[0].screenY - this.touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+        dx > 0 ? this.prev() : this.next();
+      } else if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 50) {
+        dy > 0 ? this.prev() : this.next();
+      }
+    }, { passive: true });
+  }
+
+  setupWheel() {
+    let ticking = false;
+    document.addEventListener('wheel', (e) => {
+      if (ticking) return;
+      ticking = true;
+      setTimeout(() => ticking = false, 500);
+      if (e.deltaY > 0) this.next();
+      else this.prev();
+    }, { passive: true });
+  }
+
+  next() { this.show(this.current + 1); }
+  prev() { this.show(this.current - 1); }
+
+  show(index) {
+    this.current = Math.max(0, Math.min(index, this.slides.length - 1));
+    this.slides.forEach((s, i) => {
+      s.classList.toggle('active', i === this.current);
+      s.classList.toggle('visible', i === this.current);
+    });
+  }
+}
+
+new SlidePresentation();
+
+/* ===========================================
+   IFRAME ZOOM CONTROLS
+   =========================================== */
+document.querySelectorAll('.zoom-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wrap = btn.closest('.iframe-wrap');
+    wrap.classList.toggle('zoomed');
+    btn.textContent = wrap.classList.contains('zoomed') ? '⊖' : '🔍';
+  });
+});
+
+/* ===========================================
+   WHEEL NAV — skip when hovering scrollable iframe
+   =========================================== */
+document.addEventListener('wheel', (e) => {
+  const wrap = e.target.closest('.iframe-wrap.zoomed, .comp-frame');
+  if (wrap) e.stopPropagation();
+}, { capture: true, passive: true });
+
+/* ===========================================
+   INLINE EDITING IMPLEMENTATION
+   =========================================== */
+const editor = {
+  isActive: false,
+
+  toggleEditMode() {
+    this.isActive = !this.isActive;
+    const btn = document.getElementById('editToggle');
+    const ind = document.getElementById('editIndicator');
+    btn.classList.toggle('active', this.isActive);
+    ind.classList.toggle('active', this.isActive);
+    btn.textContent = this.isActive ? '✏️ Editing' : '✏️ Edit text';
+    document.querySelectorAll('.slide *').forEach(el => {
+      if (this.isActive) {
+        el.setAttribute('contenteditable', 'true');
+      } else {
+        el.removeAttribute('contenteditable');
+      }
+    });
+  },
+
+  save() {
+    const html = document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'skill-wireframe-slides.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+};
+
+// Hotzone hover with 400ms delay
+const hotzone = document.getElementById('editHotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+
+hotzone.addEventListener('mouseenter', () => {
+  clearTimeout(hideTimeout);
+  editToggle.classList.add('show');
+});
+hotzone.addEventListener('mouseleave', () => {
+  hideTimeout = setTimeout(() => {
+    if (!editor.isActive) editToggle.classList.remove('show');
+  }, 400);
+});
+editToggle.addEventListener('mouseenter', () => {
+  clearTimeout(hideTimeout);
+});
+editToggle.addEventListener('mouseleave', () => {
+  hideTimeout = setTimeout(() => {
+    if (!editor.isActive) editToggle.classList.remove('show');
+  }, 400);
+});
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+
+// E key shortcut
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+    editor.toggleEditMode();
+  }
+});
+
+// Ctrl+S save
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    if (editor.isActive) {
+      e.preventDefault();
+      editor.save();
+    }
+  }
+});
+</script>
+</body>
+</html>
